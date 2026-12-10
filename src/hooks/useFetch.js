@@ -12,6 +12,13 @@ function useFetch(url) {
     // ou a disparu avant la fin du chargement
     let annule = false
 
+    // Si l'URL est vide (null), il n'y a rien à charger
+    if (!url) {
+      setData(null)
+      setLoading(false)
+      return
+    }
+
     setLoading(true)
     setError(null)
 

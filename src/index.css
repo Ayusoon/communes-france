@@ -171,3 +171,24 @@ a {
   border: 1px solid #d1d5db;
   border-radius: var(--rayon);
 }
+
+.formulaire {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.formulaire input {
+  flex: 1;
+  min-width: 250px;
+}
+
+.info,
+.petit {
+  color: var(--couleur-gris);
+}
+
+.petit {
+  font-size: 0.85rem;
+}
