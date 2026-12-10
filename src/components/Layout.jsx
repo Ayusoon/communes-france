@@ -7,12 +7,12 @@ function Layout() {
     <>
       <header className="entete">
         <NavLink to="/" className="logo">
-          🌍 Explorateur de pays
+          🇫🇷 Communes de France
         </NavLink>
         <nav className="menu">
           {/* "end" évite que "Accueil" soit actif sur toutes les pages */}
           <NavLink to="/" end>Accueil</NavLink>
-          <NavLink to="/pays">Pays</NavLink>
+          <NavLink to="/recherche">Recherche</NavLink>
           <NavLink to="/favoris">Favoris</NavLink>
           <NavLink to="/a-propos">À propos</NavLink>
         </nav>
@@ -24,7 +24,7 @@ function Layout() {
       </main>
 
       <footer className="pied">
-        Données fournies par l'API REST Countries
+        Données : API Découpage administratif (geo.api.gouv.fr)
       </footer>
     </>
   )

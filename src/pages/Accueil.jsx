@@ -4,13 +4,14 @@ import { Link } from 'react-router-dom'
 function Accueil() {
   return (
     <section className="accueil">
-      <h1>Bienvenue sur l'Explorateur de pays</h1>
+      <h1>Bienvenue sur Communes de France</h1>
       <p>
-        Découvre les pays du monde : leur drapeau, leur capitale, leur
-        population et leurs voisins. Ajoute tes pays préférés en favoris !
+        Retrouve n'importe quelle commune française par son nom ou son code
+        postal : population, superficie, département, région...
+        Ajoute tes communes préférées en favoris pour les comparer !
       </p>
-      <Link to="/pays" className="bouton">
-        Voir tous les pays
+      <Link to="/recherche" className="bouton">
+        Rechercher une commune
       </Link>
     </section>
   )
