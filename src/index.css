@@ -1,5 +1,93 @@
-/* Styles globaux : on les complètera au fil du projet */
+/* ===== Styles globaux ===== */
+:root {
+  --couleur-principale: #2563eb;
+  --couleur-fond: #f4f6fb;
+  --couleur-texte: #1f2937;
+  --couleur-gris: #6b7280;
+  --rayon: 10px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
   font-family: system-ui, sans-serif;
+  background: var(--couleur-fond);
+  color: var(--couleur-texte);
+}
+
+a {
+  color: var(--couleur-principale);
+}
+
+/* ===== En-tête et menu ===== */
+.entete {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 2rem;
+  background: white;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.logo {
+  font-size: 1.3rem;
+  font-weight: bold;
+  text-decoration: none;
+  color: var(--couleur-texte);
+}
+
+.menu {
+  display: flex;
+  gap: 1rem;
+}
+
+.menu a {
+  text-decoration: none;
+  color: var(--couleur-gris);
+  padding: 0.3rem 0.6rem;
+  border-radius: var(--rayon);
+}
+
+/* Classe ajoutée automatiquement par NavLink sur la page courante */
+.menu a.active {
+  background: var(--couleur-principale);
+  color: white;
+}
+
+/* ===== Contenu et pied de page ===== */
+.contenu {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2rem;
+  min-height: 70vh;
+}
+
+.pied {
+  text-align: center;
+  padding: 1rem;
+  color: var(--couleur-gris);
+  font-size: 0.9rem;
+}
+
+.accueil,
+.centre {
+  text-align: center;
+}
+
+/* Lien qui ressemble à un bouton */
+.bouton {
+  display: inline-block;
+  padding: 0.6rem 1.2rem;
+  border: none;
+  border-radius: var(--rayon);
+  background: var(--couleur-principale);
+  color: white;
+  text-decoration: none;
+  font-size: 1rem;
+  cursor: pointer;
 }
