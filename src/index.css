@@ -192,3 +192,27 @@ a {
 .petit {
   font-size: 0.85rem;
 }
+
+/* ===== Page détail ===== */
+.detail {
+  background: white;
+  padding: 2rem;
+  border-radius: var(--rayon);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.infos {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.6rem 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.infos dt {
+  font-weight: bold;
+  color: var(--couleur-gris);
+}
+
+.infos dd {
+  margin: 0;
+}
