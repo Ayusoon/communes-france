@@ -4,6 +4,7 @@ import { API_URL, formaterNombre } from '../api.js'
 import Loader from '../components/Loader.jsx'
 import ErrorMessage from '../components/ErrorMessage.jsx'
 import Button from '../components/Button.jsx'
+import FavoriButton from '../components/FavoriButton.jsx'
 
 const CHAMPS = 'nom,code,codesPostaux,population,surface,departement,region,centre'
 
@@ -43,6 +44,7 @@ function DetailCommune() {
       </Button>
 
       <h1>{commune.nom}</h1>
+      <FavoriButton commune={commune} />
 
       <dl className="infos">
         <dt>Code INSEE</dt>
@@ -70,6 +72,7 @@ function DetailCommune() {
       </dl>
 
       {latitude && (
+        // lien externe vers OpenStreetMap, centré sur la commune
         <a
           className="bouton"
           href={`https://www.openstreetmap.org/?mlat=${latitude}&mlon=${longitude}#map=13/${latitude}/${longitude}`}

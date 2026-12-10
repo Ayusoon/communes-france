@@ -216,3 +216,33 @@ a {
 .infos dd {
   margin: 0;
 }
+
+/* ===== Favoris ===== */
+.detail h1 {
+  margin-bottom: 0.5rem;
+}
+
+.detail .bouton-principal,
+.detail .bouton-secondaire {
+  margin-bottom: 1rem;
+}
+
+.tableau {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  margin-bottom: 2rem;
+  border-radius: var(--rayon);
+  overflow: hidden;
+}
+
+.tableau th,
+.tableau td {
+  padding: 0.6rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.tableau th {
+  background: #eff6ff;
+}

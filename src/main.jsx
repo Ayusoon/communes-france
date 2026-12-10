@@ -3,12 +3,15 @@ import { createRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router-dom'
 import './index.css'
 import App from './App.jsx'
+import { FavorisProvider } from './context/FavorisContext.jsx'
 
-// BrowserRouter entoure toute l'application pour activer la navigation
+// BrowserRouter active la navigation, FavorisProvider partage les favoris
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <BrowserRouter>
-      <App />
+      <FavorisProvider>
+        <App />
+      </FavorisProvider>
     </BrowserRouter>
   </StrictMode>,
 )
