@@ -5,7 +5,7 @@ Projet final React — **Arthur Chassot**
 Application qui permet de rechercher n'importe quelle commune française (par nom ou code postal),
 de filtrer par département, de voir le détail d'une commune et de garder ses communes favorites.
 
-- **Version en ligne :** _lien à ajouter après le déploiement_ (ex : https://communes-france.vercel.app)
+- **Version en ligne :** https://communes-france.vercel.app
 - **API utilisée :** [Découpage administratif — geo.api.gouv.fr](https://geo.api.gouv.fr/decoupage-administratif) (publique, gratuite, sans clé)
 
 ## Lancer le projet
@@ -95,4 +95,4 @@ docs/
 1. Pousser le projet sur GitHub.
 2. Sur [vercel.com](https://vercel.com), se connecter avec GitHub puis **Add New → Project**.
 3. Importer le dépôt : Vercel détecte Vite automatiquement (build `npm run build`, dossier `dist`).
-4. Cliquer sur **Deploy**, puis copier le lien obtenu en haut de ce README.
+4. Cliquer sur **Deploy** : le site est en ligne sur https://communes-france.vercel.app
