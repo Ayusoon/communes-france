@@ -246,3 +246,37 @@ a {
 .tableau th {
   background: #eff6ff;
 }
+
+/* ===== Page détail enrichie ===== */
+.detail-colonnes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  align-items: start;
+  margin-top: 1rem;
+}
+
+/* Sur téléphone : une seule colonne */
+@media (max-width: 750px) {
+  .detail-colonnes {
+    grid-template-columns: 1fr;
+  }
+}
+
+.wiki p {
+  line-height: 1.5;
+}
+
+.wiki-image {
+  width: 100%;
+  max-height: 320px;
+  object-fit: cover;
+  border-radius: var(--rayon);
+}
+
+.carte-osm {
+  width: 100%;
+  height: 350px;
+  border: none;
+  border-radius: var(--rayon);
+}

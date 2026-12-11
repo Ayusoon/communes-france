@@ -1,5 +1,6 @@
 import { useParams, useNavigate, Link } from 'react-router-dom'
 import useFetch from '../hooks/useFetch.js'
+import useWikipedia from '../hooks/useWikipedia.js'
 import { API_URL, formaterNombre } from '../api.js'
 import Loader from '../components/Loader.jsx'
 import ErrorMessage from '../components/ErrorMessage.jsx'
@@ -16,6 +17,11 @@ function DetailCommune() {
   const { data: commune, loading, error } = useFetch(
     `${API_URL}/communes/${code}?fields=${CHAMPS}`,
   )
+
+  // Photo et résumé Wikipédia. Les hooks doivent être appelés AVANT les "return",
+  // donc on passe une liste vide tant que la commune n'est pas chargée.
+  const { infos } = useWikipedia(commune ? [commune] : [], true)
+  const wiki = commune ? infos[commune.code] : null
 
   if (loading) return <Loader texte="Chargement de la commune..." />
 
@@ -46,41 +52,67 @@ function DetailCommune() {
       <h1>{commune.nom}</h1>
       <FavoriButton commune={commune} />
 
-      <dl className="infos">
-        <dt>Code INSEE</dt>
-        <dd>{commune.code}</dd>
+      <div className="detail-colonnes">
+        <dl className="infos">
+          <dt>Code INSEE</dt>
+          <dd>{commune.code}</dd>
 
-        <dt>Codes postaux</dt>
-        <dd>{commune.codesPostaux?.join(', ')}</dd>
+          <dt>Codes postaux</dt>
+          <dd>{commune.codesPostaux?.join(', ')}</dd>
 
-        <dt>Population</dt>
-        <dd>{formaterNombre(commune.population)} habitants</dd>
+          <dt>Population</dt>
+          <dd>{formaterNombre(commune.population)} habitants</dd>
 
-        <dt>Superficie</dt>
-        <dd>{superficieKm2.toLocaleString('fr-FR')} km²</dd>
+          <dt>Superficie</dt>
+          <dd>{superficieKm2.toLocaleString('fr-FR')} km²</dd>
 
-        <dt>Densité</dt>
-        <dd>{formaterNombre(densite)} hab./km²</dd>
+          <dt>Densité</dt>
+          <dd>{formaterNombre(densite)} hab./km²</dd>
 
-        <dt>Département</dt>
-        <dd>
-          {commune.departement?.nom} ({commune.departement?.code})
-        </dd>
+          <dt>Département</dt>
+          <dd>
+            {commune.departement?.nom} ({commune.departement?.code})
+          </dd>
 
-        <dt>Région</dt>
-        <dd>{commune.region?.nom}</dd>
-      </dl>
+          <dt>Région</dt>
+          <dd>{commune.region?.nom}</dd>
+        </dl>
+
+        {/* Bloc Wikipédia : affiché seulement si un article a été trouvé */}
+        {wiki && (
+          <div className="wiki">
+            {wiki.image && <img src={wiki.image} alt={commune.nom} className="wiki-image" />}
+            {wiki.resume && <p>{wiki.resume}</p>}
+            <a
+              href={`https://fr.wikipedia.org/wiki/${encodeURIComponent(wiki.titre)}`}
+              target="_blank"
+              rel="noreferrer"
+              className="petit"
+            >
+              Source : article Wikipédia « {wiki.titre} »
+            </a>
+          </div>
+        )}
+      </div>
 
       {latitude && (
-        // lien externe vers OpenStreetMap, centré sur la commune
-        <a
-          className="bouton"
-          href={`https://www.openstreetmap.org/?mlat=${latitude}&mlon=${longitude}#map=13/${latitude}/${longitude}`}
-          target="_blank"
-          rel="noreferrer"
-        >
-          🗺️ Voir sur la carte
-        </a>
+        <>
+          <h2>Carte</h2>
+          {/* Carte OpenStreetMap intégrée avec un marqueur au centre de la commune */}
+          <iframe
+            className="carte-osm"
+            title={`Carte de ${commune.nom}`}
+            src={`https://www.openstreetmap.org/export/embed.html?bbox=${longitude - 0.06},${latitude - 0.035},${longitude + 0.06},${latitude + 0.035}&layer=mapnik&marker=${latitude},${longitude}`}
+          ></iframe>
+          <a
+            className="petit"
+            href={`https://www.openstreetmap.org/?mlat=${latitude}&mlon=${longitude}#map=13/${latitude}/${longitude}`}
+            target="_blank"
+            rel="noreferrer"
+          >
+            Agrandir la carte sur OpenStreetMap
+          </a>
+        </>
       )}
     </section>
   )
