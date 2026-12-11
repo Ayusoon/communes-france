@@ -74,9 +74,29 @@ a {
   font-size: 0.9rem;
 }
 
-.accueil,
 .centre {
   text-align: center;
+}
+
+/* Bannière de la page d'accueil */
+.banniere {
+  text-align: center;
+  padding: 3rem 1.5rem;
+  margin-bottom: 2rem;
+  border-radius: var(--rayon);
+  color: white;
+  background: linear-gradient(135deg, #1e3a8a, var(--couleur-principale));
+}
+
+.banniere p {
+  max-width: 650px;
+  margin: 1rem auto 1.5rem;
+  line-height: 1.5;
+}
+
+.banniere .bouton {
+  background: white;
+  color: var(--couleur-principale);
 }
 
 /* Lien qui ressemble à un bouton */
