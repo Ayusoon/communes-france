@@ -39,6 +39,7 @@ function Recherche() {
   // Formulaire contrôlé : React garde la valeur de chaque champ dans un état
   const [texte, setTexte] = useState('')
   const [departement, setDepartement] = useState('')
+  const [tri, setTri] = useState('population')
 
   // Liste des départements pour remplir le menu déroulant
   const { data: departements } = useFetch(`${API_URL}/departements?fields=nom,code`)
@@ -47,9 +48,16 @@ function Recherche() {
   const url = construireUrl(texte, departement)
   const { data: communes, loading, error } = useFetch(url)
 
-  // On trie par population (de la plus grande à la plus petite) et on garde les 24 premières
+  // Tri choisi par l'utilisateur, puis on garde les 24 premières communes.
+  // On trie une copie ([...communes]) pour ne pas modifier les données reçues.
   const resultats = communes
-    ? [...communes].sort((a, b) => (b.population ?? 0) - (a.population ?? 0)).slice(0, 24)
+    ? [...communes]
+        .sort((a, b) =>
+          tri === 'nom'
+            ? a.nom.localeCompare(b.nom, 'fr') // ordre alphabétique (gère les accents)
+            : (b.population ?? 0) - (a.population ?? 0), // plus peuplée d'abord
+        )
+        .slice(0, 24)
     : []
 
   // Images Wikipédia des communes affichées (une seule requête pour toutes)
@@ -79,6 +87,11 @@ function Recherche() {
             </option>
           ))}
         </select>
+
+        <select className="champ" value={tri} onChange={(e) => setTri(e.target.value)}>
+          <option value="population">Trier par population</option>
+          <option value="nom">Trier par nom (A → Z)</option>
+        </select>
       </form>
 
       {/* Affichage selon l'état : pas de recherche, chargement, erreur ou résultats */}
@@ -90,7 +103,7 @@ function Recherche() {
         <>
           <p className="info">
             {communes.length} commune(s) trouvée(s)
-            {communes.length > resultats.length && ` — affichage des ${resultats.length} plus peuplées`}
+            {communes.length > resultats.length && ` — affichage des ${resultats.length} premières`}
           </p>
           <div className="grille">
             {resultats.map((commune) => (
