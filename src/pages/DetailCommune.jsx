@@ -6,6 +6,7 @@ import Loader from '../components/Loader.jsx'
 import ErrorMessage from '../components/ErrorMessage.jsx'
 import Button from '../components/Button.jsx'
 import FavoriButton from '../components/FavoriButton.jsx'
+import CommunesDuDepartement from '../components/CommunesDuDepartement.jsx'
 
 const CHAMPS = 'nom,code,codesPostaux,population,surface,departement,region,centre'
 
@@ -113,6 +114,11 @@ function DetailCommune() {
             Agrandir la carte sur OpenStreetMap
           </a>
         </>
+      )}
+
+      {/* Composant réutilisable qui fait sa propre requête avec useFetch */}
+      {commune.departement && (
+        <CommunesDuDepartement departement={commune.departement} codeActuel={commune.code} />
       )}
     </section>
   )

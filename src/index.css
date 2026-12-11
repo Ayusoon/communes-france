@@ -280,3 +280,23 @@ a {
   border: none;
   border-radius: var(--rayon);
 }
+
+/* ===== Pastilles (communes du département) ===== */
+.pastilles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.pastille {
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  background: #eff6ff;
+  text-decoration: none;
+  color: var(--couleur-principale);
+  font-weight: 600;
+}
+
+.pastille:hover {
+  background: #dbeafe;
+}
