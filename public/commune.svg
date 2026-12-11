@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240">
+  <!-- Image par défaut quand Wikipédia n'a pas de photo -->
+  <rect width="400" height="240" fill="#dbeafe"/>
+  <circle cx="320" cy="60" r="28" fill="#fde68a"/>
+  <path d="M0 200 L90 120 L170 190 L250 110 L400 210 L400 240 L0 240 Z" fill="#93c5fd"/>
+  <rect x="150" y="140" width="40" height="50" fill="#2563eb"/>
+  <path d="M145 140 L170 115 L195 140 Z" fill="#1e40af"/>
+  <rect x="200" y="125" width="34" height="65" fill="#3b82f6"/>
+  <path d="M196 125 L217 100 L238 125 Z" fill="#1e40af"/>
+</svg>

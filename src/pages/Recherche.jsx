@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import useFetch from '../hooks/useFetch.js'
+import useWikipedia from '../hooks/useWikipedia.js'
 import { API_URL } from '../api.js'
 import SearchBar from '../components/SearchBar.jsx'
 import CommuneCard from '../components/CommuneCard.jsx'
@@ -46,10 +47,13 @@ function Recherche() {
   const url = construireUrl(texte, departement)
   const { data: communes, loading, error } = useFetch(url)
 
-  // On trie par population (de la plus grande à la plus petite) et on garde les 60 premières
+  // On trie par population (de la plus grande à la plus petite) et on garde les 24 premières
   const resultats = communes
-    ? [...communes].sort((a, b) => (b.population ?? 0) - (a.population ?? 0)).slice(0, 60)
+    ? [...communes].sort((a, b) => (b.population ?? 0) - (a.population ?? 0)).slice(0, 24)
     : []
+
+  // Images Wikipédia des communes affichées (une seule requête pour toutes)
+  const { infos } = useWikipedia(resultats)
 
   return (
     <section>
@@ -90,7 +94,11 @@ function Recherche() {
           </p>
           <div className="grille">
             {resultats.map((commune) => (
-              <CommuneCard key={commune.code} commune={commune} />
+              <CommuneCard
+                key={commune.code}
+                commune={commune}
+                image={infos[commune.code]?.image}
+              />
             ))}
           </div>
         </>

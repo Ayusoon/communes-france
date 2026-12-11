@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { useFavoris } from '../context/FavorisContext.jsx'
+import useWikipedia from '../hooks/useWikipedia.js'
 import { formaterNombre } from '../api.js'
 import CommuneCard from '../components/CommuneCard.jsx'
 import Button from '../components/Button.jsx'
@@ -7,6 +8,7 @@ import Button from '../components/Button.jsx'
 // Page des communes favorites, avec un petit tableau comparatif
 function Favoris() {
   const { favoris, viderFavoris } = useFavoris()
+  const { infos } = useWikipedia(favoris)
 
   if (favoris.length === 0) {
     return (
@@ -53,7 +55,7 @@ function Favoris() {
 
       <div className="grille">
         {favoris.map((commune) => (
-          <CommuneCard key={commune.code} commune={commune} />
+          <CommuneCard key={commune.code} commune={commune} image={infos[commune.code]?.image} />
         ))}
       </div>
 

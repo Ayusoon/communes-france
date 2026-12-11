@@ -5,7 +5,7 @@ import { Link } from 'react-router-dom'
 function Card({ image, titre, lien, children }) {
   return (
     <article className="carte">
-      {image && <img src={image} alt={titre} className="carte-image" />}
+      {image && <img src={image} alt={titre} className="carte-image" loading="lazy" />}
       <div className="carte-corps">
         <h3>
           <Link to={lien}>{titre}</Link>
