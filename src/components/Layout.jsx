@@ -1,4 +1,6 @@
+import { useEffect } from 'react'
 import { NavLink, Outlet } from 'react-router-dom'
+import useLocalStorage from '../hooks/useLocalStorage.js'
 import { useFavoris } from '../context/FavorisContext.jsx'
 
 // Mise en page commune à toutes les pages : en-tête, menu et pied de page.
@@ -6,6 +8,14 @@ import { useFavoris } from '../context/FavorisContext.jsx'
 function Layout() {
   // Le nombre de favoris est visible sur toutes les pages grâce au Context
   const { favoris } = useFavoris()
+
+  // Thème clair ou sombre, retenu dans le localStorage (on réutilise notre hook)
+  const [theme, setTheme] = useLocalStorage('theme', 'clair')
+
+  // On place le thème sur la balise <html> : le CSS change alors ses couleurs
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme
+  }, [theme])
 
   return (
     <>
@@ -19,6 +29,13 @@ function Layout() {
           <NavLink to="/recherche">Recherche</NavLink>
           <NavLink to="/favoris">Favoris ({favoris.length})</NavLink>
           <NavLink to="/a-propos">À propos</NavLink>
+          <button
+            className="bouton-theme"
+            onClick={() => setTheme(theme === 'clair' ? 'sombre' : 'clair')}
+            aria-label="Changer de thème"
+          >
+            {theme === 'clair' ? '🌙' : '☀️'}
+          </button>
         </nav>
       </header>
 

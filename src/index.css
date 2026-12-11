@@ -5,6 +5,20 @@
   --couleur-texte: #1f2937;
   --couleur-gris: #6b7280;
   --rayon: 10px;
+  --couleur-surface: white; /* fond des cartes, de l'en-tête... */
+  --couleur-douce: #eff6ff; /* fond léger bleuté */
+  --couleur-bordure: #d1d5db;
+}
+
+/* Mode sombre : on change seulement les variables, tout le reste suit */
+[data-theme='sombre'] {
+  --couleur-principale: #60a5fa;
+  --couleur-fond: #0f172a;
+  --couleur-texte: #e5e7eb;
+  --couleur-gris: #9ca3af;
+  --couleur-surface: #1e293b;
+  --couleur-douce: #1e3a5f;
+  --couleur-bordure: #334155;
 }
 
 * {
@@ -30,7 +44,7 @@ a {
   justify-content: space-between;
   gap: 1rem;
   padding: 1rem 2rem;
-  background: white;
+  background: var(--couleur-surface);
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
 }
 
@@ -43,6 +57,8 @@ a {
 
 .menu {
   display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   gap: 1rem;
 }
 
@@ -113,7 +129,7 @@ a {
 }
 
 .bouton-secondaire {
-  background: white;
+  background: var(--couleur-surface);
   color: var(--couleur-principale);
   border: 2px solid var(--couleur-principale);
 }
@@ -156,7 +172,7 @@ a {
 }
 
 .carte {
-  background: white;
+  background: var(--couleur-surface);
   border-radius: var(--rayon);
   overflow: hidden;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
@@ -188,7 +204,9 @@ a {
 .champ {
   padding: 0.6rem;
   font-size: 1rem;
-  border: 1px solid #d1d5db;
+  border: 1px solid var(--couleur-bordure);
+  background: var(--couleur-surface);
+  color: var(--couleur-texte);
   border-radius: var(--rayon);
 }
 
@@ -215,7 +233,7 @@ a {
 
 /* ===== Page détail ===== */
 .detail {
-  background: white;
+  background: var(--couleur-surface);
   padding: 2rem;
   border-radius: var(--rayon);
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
@@ -250,7 +268,7 @@ a {
 .tableau {
   width: 100%;
   border-collapse: collapse;
-  background: white;
+  background: var(--couleur-surface);
   margin-bottom: 2rem;
   border-radius: var(--rayon);
   overflow: hidden;
@@ -260,11 +278,11 @@ a {
 .tableau td {
   padding: 0.6rem 1rem;
   text-align: left;
-  border-bottom: 1px solid #e5e7eb;
+  border-bottom: 1px solid var(--couleur-bordure);
 }
 
 .tableau th {
-  background: #eff6ff;
+  background: var(--couleur-douce);
 }
 
 /* ===== Page détail enrichie ===== */
@@ -311,7 +329,7 @@ a {
 .pastille {
   padding: 0.4rem 0.9rem;
   border-radius: 999px;
-  background: #eff6ff;
+  background: var(--couleur-douce);
   text-decoration: none;
   color: var(--couleur-principale);
   font-weight: 600;
@@ -319,4 +337,27 @@ a {
 
 .pastille:hover {
   background: #dbeafe;
+}
+
+/* Bouton du mode sombre dans l'en-tête */
+.bouton-theme {
+  border: 1px solid var(--couleur-bordure);
+  background: var(--couleur-surface);
+  color: var(--couleur-texte);
+  border-radius: var(--rayon);
+  padding: 0.3rem 0.6rem;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+/* En mode sombre, texte foncé sur les boutons bleu clair pour rester lisible */
+[data-theme='sombre'] .bouton-principal,
+[data-theme='sombre'] .centre .bouton,
+[data-theme='sombre'] .detail > a.bouton,
+[data-theme='sombre'] .menu a.active {
+  color: #0f172a;
+}
+
+[data-theme='sombre'] .pastille:hover {
+  background: var(--couleur-bordure);
 }
