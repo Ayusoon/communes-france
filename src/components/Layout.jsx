@@ -45,7 +45,7 @@ function Layout() {
       </main>
 
       <footer className="pied">
-        Données : API Découpage administratif (geo.api.gouv.fr)
+        Données : API Découpage administratif (geo.api.gouv.fr) · Photos et résumés : Wikipédia
       </footer>
     </>
   )
